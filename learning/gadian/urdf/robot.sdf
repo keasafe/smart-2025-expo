@@ -1,0 +1,699 @@
+<sdf version="1.7">
+  <model name="gadian">
+    <link name="base_link">
+      <inertial>
+        <pose>0.04815 0.043 0.074058 0 -0 0</pose>
+        <mass>0.216391</mass>
+        <inertia>
+          <ixx>0.000857089</ixx>
+          <ixy>1.23103e-18</ixy>
+          <ixz>3.63025e-05</ixz>
+          <iyy>0.000690156</iyy>
+          <iyz>1.96142e-19</iyz>
+          <izz>0.000526992</izz>
+        </inertia>
+      </inertial>
+      <collision name="base_link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/base_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="base_link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/base_link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="shoulder_joint" type="revolute">
+      <pose relative_to="base_link">-0.022329 0.043 0.03868 2.4932 0.59545 1.1689</pose>
+      <parent>base_link</parent>
+      <child>shoulder_Link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="shoulder_Link">
+      <pose relative_to="shoulder_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.037953 0.201481 -0.032035 0 -0 0</pose>
+        <mass>0.481035</mass>
+        <inertia>
+          <ixx>0.000490467</ixx>
+          <ixy>-2.23533e-05</ixy>
+          <ixz>-2.93456e-05</ixz>
+          <iyy>0.000404606</iyy>
+          <iyz>1.94212e-05</iyz>
+          <izz>0.000480884</izz>
+        </inertia>
+      </inertial>
+      <collision name="shoulder_Link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/shoulder_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="shoulder_Link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/shoulder_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="arm_joint1" type="revolute">
+      <pose relative_to="shoulder_Link">0.032845 0.23171 -0.022097 0.5236 0.7045 0</pose>
+      <parent>shoulder_Link</parent>
+      <child>arm_Link1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="arm_Link1">
+      <pose relative_to="arm_joint1">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.050546 0.001141 -0.027426 0 -0 0</pose>
+        <mass>0.183232</mass>
+        <inertia>
+          <ixx>0.000172575</ixx>
+          <ixy>2.14748e-10</ixy>
+          <ixz>-5.1926e-05</ixz>
+          <iyy>0.000246697</iyy>
+          <iyz>-9.5933e-11</iyz>
+          <izz>0.00022844</izz>
+        </inertia>
+      </inertial>
+      <collision name="arm_Link1_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/arm_Link1.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="arm_Link1_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/arm_Link1.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="arm_joint2" type="revolute">
+      <pose relative_to="arm_Link1">-0.063637 0.001141 0 1.5708 0 -1.5708</pose>
+      <parent>arm_Link1</parent>
+      <child>arm_Link2</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="arm_Link2">
+      <pose relative_to="arm_joint2">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.001063 0.087111 0.000121 0 -0 0</pose>
+        <mass>0.2244</mass>
+        <inertia>
+          <ixx>0.000227714</ixx>
+          <ixy>-1.06526e-05</ixy>
+          <ixz>1.26369e-10</ixz>
+          <iyy>0.000128287</iyy>
+          <iyz>-2.1025e-10</iyz>
+          <izz>0.000195746</izz>
+        </inertia>
+      </inertial>
+      <collision name="arm_Link2_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/arm_Link2.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="arm_Link2_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/arm_Link2.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="arm_joint3" type="revolute">
+      <pose relative_to="arm_Link2">0 0.1568 0.0002 0 -0 1.5708</pose>
+      <parent>arm_Link2</parent>
+      <child>arm_Link3</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="arm_Link3">
+      <pose relative_to="arm_joint3">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.050535 0.004315 1.2e-05 0 -0 0</pose>
+        <mass>0.144468</mass>
+        <inertia>
+          <ixx>6.64967e-05</ixx>
+          <ixy>1.39638e-06</ixy>
+          <ixz>-1.04579e-07</ixz>
+          <iyy>0.000168936</iyy>
+          <iyz>-1.04966e-08</iyz>
+          <izz>0.000128358</izz>
+        </inertia>
+      </inertial>
+      <collision name="arm_Link3_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/arm_Link3.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="arm_Link3_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/arm_Link3.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="wrist_joint1" type="revolute">
+      <pose relative_to="arm_Link3">0.037389 0.0002 0 -1.5708 0 1.5708</pose>
+      <parent>arm_Link3</parent>
+      <child>wrist_Link1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="wrist_Link1">
+      <pose relative_to="wrist_joint1">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.004491 -0 -0.153742 0 -0 0</pose>
+        <mass>0.0413432</mass>
+        <inertia>
+          <ixx>2.98472e-05</ixx>
+          <ixy>-4.81671e-11</ixy>
+          <ixz>-2.61799e-06</ixz>
+          <iyy>3.41181e-05</iyy>
+          <iyz>-3.03405e-11</iyz>
+          <izz>2.56893e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="wrist_Link1_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/wrist_Link1.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="wrist_Link1_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/wrist_Link1.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="wrist_joint2" type="revolute">
+      <pose relative_to="wrist_Link1">0 0 -0.16784 1.5708 1.5699 1.5708</pose>
+      <parent>wrist_Link1</parent>
+      <child>wrist_Link2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="wrist_Link2">
+      <pose relative_to="wrist_joint2">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.064176 0.013378 0.002625 0 -0 0</pose>
+        <mass>0.144252</mass>
+        <inertia>
+          <ixx>6.03687e-05</ixx>
+          <ixy>1.73023e-07</ixy>
+          <ixz>8.13451e-06</ixz>
+          <iyy>0.000108489</iyy>
+          <iyz>6.95659e-09</iyz>
+          <izz>8.18819e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name="wrist_Link2_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/wrist_Link2.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="wrist_Link2_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/wrist_Link2.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="gripper_joint1" type="revolute">
+      <pose relative_to="wrist_Link2">0.090708 0 0.003337 -1.5708 -0.8578 -3.14159</pose>
+      <parent>wrist_Link2</parent>
+      <child>gripper_Link1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="gripper_Link1">
+      <pose relative_to="gripper_joint1">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>3e-06 3e-06 0.001174 0 -0 0</pose>
+        <mass>0.00594216</mass>
+        <inertia>
+          <ixx>2.73476e-07</ixx>
+          <ixy>-5.43025e-13</ixy>
+          <ixz>-6.10401e-11</ixz>
+          <iyy>2.73476e-07</iyy>
+          <iyz>-6.10401e-11</iyz>
+          <izz>3.77548e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name="gripper_Link1_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/gripper_Link1.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="gripper_Link1_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/gripper_Link1.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="left_grip_joint" type="revolute">
+      <pose relative_to="gripper_Link1">-0.04832 -0.020715 0.0085 3.14159 0 -0.76737</pose>
+      <parent>gripper_Link1</parent>
+      <child>left_grip_Link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="left_grip_Link">
+      <pose relative_to="left_grip_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0 0.015 0.008516 0 -0 0</pose>
+        <mass>0.00490205</mass>
+        <inertia>
+          <ixx>7.48592e-07</ixx>
+          <ixy>4.51846e-18</ixy>
+          <ixz>-1.33124e-24</ixz>
+          <iyy>7.59192e-08</iyy>
+          <iyz>2.2434e-22</iyz>
+          <izz>7.47771e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name="left_grip_Link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/left_grip_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="left_grip_Link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/left_grip_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="left_gripper_gear_joint" type="revolute">
+      <pose relative_to="gripper_Link1">-0.01668 -0.019288 0.0125 3.14159 -0 0.69635</pose>
+      <parent>gripper_Link1</parent>
+      <child>left_gripper_gear_Link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="left_gripper_gear_Link">
+      <pose relative_to="left_gripper_gear_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.007917 0.008025 0.008826 0 -0 0</pose>
+        <mass>0.00959586</mass>
+        <inertia>
+          <ixx>7.30261e-07</ixx>
+          <ixy>5.05214e-07</ixy>
+          <ixz>1.40512e-10</ixz>
+          <iyy>8.38254e-07</iyy>
+          <iyz>8.39147e-09</iyz>
+          <izz>1.44531e-06</izz>
+        </inertia>
+      </inertial>
+      <collision name="left_gripper_gear_Link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/left_gripper_gear_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="left_gripper_gear_Link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/left_gripper_gear_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="left_gripper_joint" type="revolute">
+      <pose relative_to="left_gripper_gear_Link">-0.026352 0.022623 0.016 -3.14159 -0 -1.7493</pose>
+      <parent>left_gripper_gear_Link</parent>
+      <child>left_gripper_Link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="left_gripper_Link">
+      <pose relative_to="left_gripper_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.010273 0.038142 0.0035 0 -0 0</pose>
+        <mass>0.0100162</mass>
+        <inertia>
+          <ixx>6.87054e-06</ixx>
+          <ixy>-1.34254e-06</ixy>
+          <ixz>-2.74758e-15</ixz>
+          <iyy>8.8787e-07</iyy>
+          <iyz>-7.47665e-14</iyz>
+          <izz>7.67661e-06</izz>
+        </inertia>
+      </inertial>
+      <collision name="left_gripper_Link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/left_gripper_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="left_gripper_Link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/left_gripper_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="right_grip_joint" type="revolute">
+      <pose relative_to="gripper_Link1">-0.032814 -0.034124 0.0085 3.14159 0 -0.68075</pose>
+      <parent>gripper_Link1</parent>
+      <child>right_grip_Link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="right_grip_Link">
+      <pose relative_to="right_grip_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0 0.015 0.008516 0 -0 0</pose>
+        <mass>0.00490205</mass>
+        <inertia>
+          <ixx>7.48592e-07</ixx>
+          <ixy>2.35952e-18</ixy>
+          <ixz>-9.4835e-24</ixz>
+          <iyy>7.59192e-08</iyy>
+          <iyz>6.40096e-23</iyz>
+          <izz>7.47771e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name="right_grip_Link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/right_grip_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="right_grip_Link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/right_grip_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="right_gripper_gear_joint" type="revolute">
+      <pose relative_to="gripper_Link1">-0.035968 -0.002609 0.0125 -3.14159 -0 -1.7583</pose>
+      <parent>gripper_Link1</parent>
+      <child>right_gripper_gear_Link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="right_gripper_gear_Link">
+      <pose relative_to="right_gripper_gear_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>0.004396 0.01038 0.009387 0 -0 0</pose>
+        <mass>0.00959633</mass>
+        <inertia>
+          <ixx>1.09162e-06</ixx>
+          <ixy>-4.04562e-07</ixy>
+          <ixz>6.47174e-09</ixz>
+          <iyy>4.76971e-07</iyy>
+          <iyz>2.15235e-09</iyz>
+          <izz>1.44538e-06</izz>
+        </inertia>
+      </inertial>
+      <collision name="right_gripper_gear_Link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/right_gripper_gear_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="right_gripper_gear_Link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/right_gripper_gear_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="right_gripper_joint" type="revolute">
+      <pose relative_to="right_gripper_gear_Link">0.016147 0.030749 0.016 -3.14159 -0 2.1248</pose>
+      <parent>right_gripper_gear_Link</parent>
+      <child>right_gripper_Link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.14</lower>
+          <upper>3.14</upper>
+          <effort>1</effort>
+          <velocity>1</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="right_gripper_Link">
+      <pose relative_to="right_gripper_joint">0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose>-0.010266 0.038131 0.0035 0 -0 0</pose>
+        <mass>0.0100163</mass>
+        <inertia>
+          <ixx>6.86464e-06</ixx>
+          <ixy>1.34045e-06</ixy>
+          <ixz>-2.73746e-15</ixz>
+          <iyy>8.87536e-07</iyy>
+          <iyz>7.47642e-14</iyz>
+          <izz>7.67038e-06</izz>
+        </inertia>
+      </inertial>
+      <collision name="right_gripper_Link_collision">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/right_gripper_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="right_gripper_Link_visual">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>package://gadian/meshes/visual/right_gripper_Link.STL</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,801 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="gadian">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.0481497490841677 0.0430000000000004 0.0740578110283256"
+        rpy="0 0 0" />
+      <mass
+        value="0.216390819460013" />
+      <inertia
+        ixx="0.000857088714801467"
+        ixy="1.231033241578E-18"
+        ixz="3.63024844452566E-05"
+        iyy="0.000690156079542359"
+        iyz="1.96141568101185E-19"
+        izz="0.000526992013382954" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="shoulder_Link">
+    <inertial>
+      <origin
+        xyz="0.0379530983103483 0.2014805988096 -0.0320347060133522"
+        rpy="0 0 0" />
+      <mass
+        value="0.481035464719925" />
+      <inertia
+        ixx="0.000490466744111063"
+        ixy="-2.23533351627559E-05"
+        ixz="-2.93455737042315E-05"
+        iyy="0.000404606440329839"
+        iyz="1.94211993331081E-05"
+        izz="0.000480883555611895" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/shoulder_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.203921568627451 0.203921568627451 0.203921568627451 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/shoulder_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="shoulder_joint"
+    type="revolute">
+    <origin
+      xyz="-0.022329 0.043 0.03868"
+      rpy="2.4932 0.59545 1.1689" />
+    <parent
+      link="base_link" />
+    <child
+      link="shoulder_Link" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="arm_Link1">
+    <inertial>
+      <origin
+        xyz="-0.0505461987684616 0.00114117773064543 -0.0274261450009117"
+        rpy="0 0 0" />
+      <mass
+        value="0.183232086049952" />
+      <inertia
+        ixx="0.000172575175604975"
+        ixy="2.14747570398064E-10"
+        ixz="-5.1925999405926E-05"
+        iyy="0.000246697161856878"
+        iyz="-9.59330229810875E-11"
+        izz="0.000228439517591556" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/arm_Link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/arm_Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="arm_joint1"
+    type="revolute">
+    <origin
+      xyz="0.032845 0.23171 -0.022097"
+      rpy="0.5236 0.7045 0" />
+    <parent
+      link="shoulder_Link" />
+    <child
+      link="arm_Link1" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="arm_Link2">
+    <inertial>
+      <origin
+        xyz="-0.00106336010867958 0.0871105578681934 0.000120547529933217"
+        rpy="0 0 0" />
+      <mass
+        value="0.224400196480974" />
+      <inertia
+        ixx="0.000227713769262529"
+        ixy="-1.06526388197837E-05"
+        ixz="1.26368767600935E-10"
+        iyy="0.000128287432287692"
+        iyz="-2.10249938072102E-10"
+        izz="0.000195746004585885" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/arm_Link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/arm_Link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="arm_joint2"
+    type="revolute">
+    <origin
+      xyz="-0.063637 0.0011411 0"
+      rpy="1.5708 0 -1.5708" />
+    <parent
+      link="arm_Link1" />
+    <child
+      link="arm_Link2" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="arm_Link3">
+    <inertial>
+      <origin
+        xyz="0.050535226798909 0.00431500322132136 1.24151960619878E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.144468487426094" />
+      <inertia
+        ixx="6.64967147010986E-05"
+        ixy="1.39638057529545E-06"
+        ixz="-1.04579169027651E-07"
+        iyy="0.000168936383303712"
+        iyz="-1.04966463805768E-08"
+        izz="0.00012835790610284" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/arm_Link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/arm_Link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="arm_joint3"
+    type="revolute">
+    <origin
+      xyz="0 0.1568 0.0002"
+      rpy="0 0 1.5708" />
+    <parent
+      link="arm_Link2" />
+    <child
+      link="arm_Link3" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="wrist_Link1">
+    <inertial>
+      <origin
+        xyz="-0.00449142201354077 -4.73909242230952E-07 -0.15374203749636"
+        rpy="0 0 0" />
+      <mass
+        value="0.0413432107562312" />
+      <inertia
+        ixx="2.98472305673496E-05"
+        ixy="-4.81671289301771E-11"
+        ixz="-2.61799009365329E-06"
+        iyy="3.41180995369379E-05"
+        iyz="-3.03404651577659E-11"
+        izz="2.56892972552638E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/wrist_Link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/wrist_Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wrist_joint1"
+    type="revolute">
+    <origin
+      xyz="0.037389 0.0002 0"
+      rpy="-1.5708 0 1.5708" />
+    <parent
+      link="arm_Link3" />
+    <child
+      link="wrist_Link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="wrist_Link2">
+    <inertial>
+      <origin
+        xyz="0.0641762680115427 0.0133777806555344 0.00262460060912478"
+        rpy="0 0 0" />
+      <mass
+        value="0.144251952617039" />
+      <inertia
+        ixx="6.03686633578581E-05"
+        ixy="1.73023160294195E-07"
+        ixz="8.13450642799806E-06"
+        iyy="0.000108489476170195"
+        iyz="6.95659331859031E-09"
+        izz="8.18818851010409E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/wrist_Link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/wrist_Link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wrist_joint2"
+    type="revolute">
+    <origin
+      xyz="0 0 -0.16784"
+      rpy="1.5708 1.5699 1.5708" />
+    <parent
+      link="wrist_Link1" />
+    <child
+      link="wrist_Link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="gripper_Link1">
+    <inertial>
+      <origin
+        xyz="2.58013013181707E-06 2.58013939646862E-06 0.0011736974421975"
+        rpy="0 0 0" />
+      <mass
+        value="0.00594216073689069" />
+      <inertia
+        ixx="2.73476026465507E-07"
+        ixy="-5.43025309079742E-13"
+        ixz="-6.10400554913674E-11"
+        iyy="2.73476026465507E-07"
+        iyz="-6.10400554894837E-11"
+        izz="3.77548430470086E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/gripper_Link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/gripper_Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="gripper_joint1"
+    type="revolute">
+    <origin
+      xyz="0.090708 0 0.0033367"
+      rpy="-1.5708 -0.8578 3.1416" />
+    <parent
+      link="wrist_Link2" />
+    <child
+      link="gripper_Link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="left_gripper_gear_Link">
+    <inertial>
+      <origin
+        xyz="-0.00791681508030723 0.00802478145645305 0.00882591496364715"
+        rpy="0 0 0" />
+      <mass
+        value="0.00959585877566229" />
+      <inertia
+        ixx="7.3026053419127E-07"
+        ixy="5.05213536405954E-07"
+        ixz="1.40511752017227E-10"
+        iyy="8.38253595826775E-07"
+        iyz="8.39146900767326E-09"
+        izz="1.44530750431819E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/left_gripper_gear_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 0.35" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/left_gripper_gear_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_gripper_gear_joint"
+    type="revolute">
+    <origin
+      xyz="-0.01668 -0.019288 0.0125"
+      rpy="-3.1416 0 0.69635" />
+    <parent
+      link="gripper_Link1" />
+    <child
+      link="left_gripper_gear_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="left_gripper_Link">
+    <inertial>
+      <origin
+        xyz="0.0102732150635411 0.0381422493460863 0.00349999998784497"
+        rpy="0 0 0" />
+      <mass
+        value="0.010016240232232" />
+      <inertia
+        ixx="6.87054164740581E-06"
+        ixy="-1.34254456226348E-06"
+        ixz="-2.7475768286253E-15"
+        iyy="8.87870340363521E-07"
+        iyz="-7.47664589402808E-14"
+        izz="7.67661245301418E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/left_gripper_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/left_gripper_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_gripper_joint"
+    type="revolute">
+    <origin
+      xyz="-0.026352 0.022623 0.016"
+      rpy="3.1416 0 -1.7493" />
+    <parent
+      link="left_gripper_gear_Link" />
+    <child
+      link="left_gripper_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="right_gripper_gear_Link">
+    <inertial>
+      <origin
+        xyz="0.00439614271223387 0.0103799563394448 0.00938721939775587"
+        rpy="0 0 0" />
+      <mass
+        value="0.00959632520702361" />
+      <inertia
+        ixx="1.0916242305188E-06"
+        ixy="-4.04562338283758E-07"
+        ixz="6.4717378459068E-09"
+        iyy="4.7697090158602E-07"
+        iyz="2.15234749005239E-09"
+        izz="1.44538293513047E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/right_gripper_gear_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 0.35" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/right_gripper_gear_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_gripper_gear_joint"
+    type="revolute">
+    <origin
+      xyz="-0.035968 -0.0026085 0.0125"
+      rpy="3.1416 0 -1.7583" />
+    <parent
+      link="gripper_Link1" />
+    <child
+      link="right_gripper_gear_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="right_gripper_Link">
+    <inertial>
+      <origin
+        xyz="-0.0102663867307357 0.0381314289980906 0.00350000001215151"
+        rpy="0 0 0" />
+      <mass
+        value="0.0100162922018796" />
+      <inertia
+        ixx="6.86464177456503E-06"
+        ixy="1.34045037485004E-06"
+        ixz="-2.73746033961729E-15"
+        iyy="8.87536296484072E-07"
+        iyz="7.47641948882661E-14"
+        izz="7.67037828164267E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/right_gripper_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/right_gripper_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_gripper_joint"
+    type="revolute">
+    <origin
+      xyz="0.016147 0.030749 0.016"
+      rpy="3.1416 0 2.1248" />
+    <parent
+      link="right_gripper_gear_Link" />
+    <child
+      link="right_gripper_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="left_grip_Link">
+    <inertial>
+      <origin
+        xyz="-6.31356078528711E-13 0.0150000000000093 0.00851608750827347"
+        rpy="0 0 0" />
+      <mass
+        value="0.00490205371017105" />
+      <inertia
+        ixx="7.48592229027195E-07"
+        ixy="4.51846084850313E-18"
+        ixz="-1.33124379832753E-24"
+        iyy="7.59192118205697E-08"
+        iyz="2.24340429412331E-22"
+        izz="7.4777073608807E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/left_grip_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/left_grip_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_grip_joint"
+    type="revolute">
+    <origin
+      xyz="-0.04832 -0.020715 0.0085"
+      rpy="-3.1416 0 -0.76737" />
+    <parent
+      link="gripper_Link1" />
+    <child
+      link="left_grip_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="right_grip_Link">
+    <inertial>
+      <origin
+        xyz="-5.22137888481211E-13 0.0149999999999733 0.00851608750826696"
+        rpy="0 0 0" />
+      <mass
+        value="0.00490205371017106" />
+      <inertia
+        ixx="7.48592229027197E-07"
+        ixy="2.35951777846829E-18"
+        ixz="-9.48349647594975E-24"
+        iyy="7.59192118205698E-08"
+        iyz="6.40095622448261E-23"
+        izz="7.47770736088071E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/right_grip_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gadian/meshes/visual/right_grip_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_grip_joint"
+    type="revolute">
+    <origin
+      xyz="-0.032814 -0.034124 0.0085"
+      rpy="-3.1416 0 -0.68075" />
+    <parent
+      link="gripper_Link1" />
+    <child
+      link="right_grip_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14"
+      upper="3.14"
+      effort="1.0"
+      velocity="1.0" />
+  </joint>
+</robot>

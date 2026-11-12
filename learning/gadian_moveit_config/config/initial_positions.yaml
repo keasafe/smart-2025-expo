@@ -1,0 +1,16 @@
+# Default initial positions for gadian's ros2_control fake system
+
+initial_positions:
+  arm_joint1: 0
+  arm_joint2: 0
+  arm_joint3: 0
+  gripper_joint1: 0
+  left_grip_joint: 0
+  left_gripper_gear_joint: 0
+  left_gripper_joint: 0
+  right_grip_joint: 0
+  right_gripper_gear_joint: 0
+  right_gripper_joint: 0
+  shoulder_joint: 0
+  wrist_joint1: 0
+  wrist_joint2: 0

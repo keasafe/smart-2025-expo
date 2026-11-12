@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: gadian
+    relative_path: urdf/gadian.urdf
+  srdf:
+    relative_path: config/gadian.srdf
+  package_settings:
+    author_name: keasafe
+    author_email: 204730350+keasafe@users.noreply.github.com
+    generated_timestamp: 1751798004
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

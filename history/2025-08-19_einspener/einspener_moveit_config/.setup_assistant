@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: einspener
+    relative_path: urdf/einspener.urdf
+  srdf:
+    relative_path: config/einspener.srdf
+  package_settings:
+    author_name: smart
+    author_email: smart@dongyang.ac.kr
+    generated_timestamp: 1755587362
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
