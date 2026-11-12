@@ -126,28 +126,7 @@ python3 scripts/manipulatable_area.py   # RViz에서 MarkerArray /manipulatable_
 - 세 컨트롤러가 같은 관절의 command interface를 함께 쓰므로 동시에 active일 수 없다. `ik_solver.py`는 left/right를, `angle_solver.py`·`attention.py`·`hsh_joint_angle_backup.py`는 dual을 시작할 때 `/controller_manager/switch_controller`로 켠다. 컨트롤러 셋 다 load된 상태여야 한다.
 - `history/`나 `learning/`의 버전을 보려면 해당 폴더의 URDF 패키지와 config 패키지를 함께 별도 워크스페이스 `src/`에 복사해서 빌드한다. `homesweethome_dual_moveit_config`은 `2025-08-20_homesweethome/homesweethome`이 필요하다. learning 스크립트 일부는 [pymoveit2](https://github.com/AndrejOrsula/pymoveit2)가 필요하다 (저장소에 넣지 않음).
 
-## 6. 알려진 문제와 빠진 것
+## 6. 문제
 
-**설정·URDF**
-- 패키지 이름 `BLUE`, `BLUE_moveit_config`는 ROS 2 권장 명명 규칙(소문자)에 맞지 않는다. 원본 그대로 두었다.
-- `src/`의 BLUE.urdf와 BLUE_moveit_config는 관절 이름 14개, 그룹, 컨트롤러, `$(find BLUE)`가 모두 일치한다(정적 검사). 다만 이 저장소에서 colcon 빌드로 확인하지는 않았다.
-- 실제 로봇에 쓰인 것은 팀원 업로드 사본(`history/2025-10-17_…/BLUE.urdf`, 팔 관절 한계 ±2.2689)일 수 있다. `src/`에는 domon 본인 사본(±2.0944)을 넣었다. MoveIt `joint_limits.yaml`에는 위치 한계가 없으므로 위치 한계는 URDF 값을 따른다.
-- `BLUE/launch/launch.py`는 없는 `rviz/view.rviz`를 가리킨다. `gz_simulator_launch.py`의 `urdf_file` 기본값 `assembly_robot.urdf`도 템플릿에 남은 값이다. `urdf/robot.sdf`는 URDF를 마지막으로 고치기(00:56) 전인 00:42에 변환한 것이라 Gazebo 경로는 확인하지 않았다.
-- 각 URDF 패키지의 `meshes/visual`과 `meshes/collision`은 같은 파일이다 (export 방식 그대로).
-- ros2_control 하드웨어는 `mock_components/GenericSystem`(시뮬레이션)뿐이다. 실기 모터 구동은 팀원 코드라 넣지 않았다.
-- package.xml과 `.setup_assistant`에 템플릿 maintainer(`ros-industrial`)와 팀 공용 주소가 그대로 남아 있다.
-
-**스크립트 (원본 그대로 두고 여기에만 적는다)**
-- `yolo_marker.py`: 모델 경로가 `/home/dohyeon/yolov10-env/runs/detect/train3/weights/best.pt`로 하드코딩되어 있다. 모델 파일은 넣지 않았다.
-- `realsense_process.py`: 팀 비전·GUI 프레임워크의 `yoloframework`, `marker.MarkerPublisher`와 `yolo11n.pt`가 필요한데 모두 넣지 않았다. 카메라→base 오프셋(x 0.2 mm, y 140.35 mm, z 1045 mm)은 하드코딩되어 있다.
-- `viz_marker.py`: 좌표를 입력받지만 실제로는 고정값 (0.0, -0.3, 0.2)을 쓴다.
-- `jont_state_node.py`: 오른팔 첫 관절 이름이 einspener 시절 이름 `R_shoulder_link1`이다. homesweethome과 BLUE에서는 `R_shoulder_joint1`이다.
-- `attention.py`: `hello_dicts`는 정의만 되어 있고, `run()`은 `ready_dicts`(영점 자세)만 실행한다.
-- `ik_solver.py`의 클래스와 노드 이름 `GadianRRTPlanner` / `gadian_rrt_planner`는 gadian 시절 이름 그대로다.
-- `learning/scripts/joint_angle.py` (08-07)은 group `arm`, 관절 `shoulder_joint1 … gripper_joint`를 쓴다. 이 관절명은 gadian과 다르며 대상 URDF는 남아 있지 않다. "qtqt03" 모델의 URDF도 남아 있지 않다.
-
-**넣지 않은 것**
-- homesweethome의 SolidWorks 원본 export(ROS 1 catkin 형식, `export.log` 860 KB): 메시가 같고 URDF는 메시 경로만 다르다.
-- 같은 날 Setup Assistant가 처음 만든 설정(0820.zip의 18:02본)과 06-09 gadian 설정: 바로 다음 수정본만 넣었다.
-- 이동부(AK70·라이다·내비게이션), 비전·LLM·GUI·TCP·모터 드라이버(팀원 코드), 학습된 모델·데이터셋, 발표자료.
-- 2026년에 만든 후속 스크립트(`ik_solver_task.py`, `ik_solver_realtime_servo.py` 등)는 다른 프로젝트라 넣지 않았다.
+본 자료들은 대회가 모두 끝난후 한번에 업로드한 자료로 대회중 임시로 교체하거나 고정시켜둔 값들이 적용되어있다.
+또한 개인 작업한 자료들이기 때문에 팀원들이 작업한 연계 자료들은 빠져있다.
