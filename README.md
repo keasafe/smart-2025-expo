@@ -23,7 +23,7 @@
 | MoveIt 그룹 | `left_arm`, `right_arm`, `dual_arm` (EE `L_end_link` / `R_end_link`, 가상 관절 `world → base_link`) |
 | 컨트롤러 | `left_arm_controller`, `right_arm_controller`, `dual_arm_controller`, `joint_state_broadcaster` |
 
-**내 역할 (domon)**: 상체 팔의 모션 플래닝을 맡았다.
+**내 역할 (개인)**: 상체 팔의 모션 플래닝을 맡았다.
 - SolidWorks 모델을 URDF로 export하고 ROS 2 패키지로 만들었다 (gadian → einspener → homesweethome → BLUE).
 - MoveIt Setup Assistant로 설정 패키지를 만들었다: 그룹, EE, 충돌 행렬, 컨트롤러, `dual_arm` 그룹과 `dual_arm_controller`.
 - MoveIt을 구동하는 코드를 썼다.
@@ -67,10 +67,10 @@
 |---|---|
 | `2025-08-19_einspener/` | 첫 양팔 6-DOF: `einspener` URDF 패키지, `einspener_moveit_config` (left_arm/right_arm), `scripts/ik_solver_node_qtqt03.py` (x 부호로 팔을 고르는 RRTConnect IK의 첫 버전) |
 | `2025-08-20_homesweethome/` | `homesweethome` URDF 패키지와 `homesweethome_moveit_config` (left_arm/right_arm) |
-| `2025-08-30_homesweethome-urdf_teammate-uploaded/` | 팀원이 업로드한 **domon 작업 사본**. 관절 한계·effort·velocity를 고친 `homesweethome.urdf` |
+| `2025-08-30_homesweethome-urdf_teammate-uploaded/` | 팀원이 업로드한 **개인 작업 사본**. 관절 한계·effort·velocity를 고친 `homesweethome.urdf` |
 | `2025-09-02_homesweethome_dual_moveit_config/` | `dual_arm` 그룹과 `dual_arm_controller`를 추가한 설정. URDF는 `2025-08-20_homesweethome/homesweethome`을 쓴다 |
 | `2025-09-03_angle_solver_v1/` | angle_solver 첫 버전 (같은 날 오전, 개인 Drive 사본) |
-| `2025-10-17_BLUE-urdf_teammate-uploaded/` | 팀원이 업로드한 **domon 작업 사본**. `BLUE.urdf`에서 `L_arm_joint` 상한과 `R_arm_joint` 하한만 ±2.0944 → ±2.2689 rad로 넓혔다 |
+| `2025-10-17_BLUE-urdf_teammate-uploaded/` | 팀원이 업로드한 **개인 작업 사본**. `BLUE.urdf`에서 `L_arm_joint` 상한과 `R_arm_joint` 하한만 ±2.0944 → ±2.2689 rad로 넓혔다 |
 
 ### learning/
 
